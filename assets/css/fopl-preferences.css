@@ -18,3 +18,24 @@ html.user-theme-active .fp-settings h1,html.user-theme-active .fp-settings h2,ht
 html.user-theme-active .fp-preview,html.user-theme-active .fp-preview *{color:var(--preview-text)!important;font-family:var(--preview-font)!important}
 html.user-theme-active .fp-preview a{color:var(--preview-accent)!important}html.user-theme-active .fp-preview button{color:var(--preview-on-accent)!important}
 @media(max-width:700px){.fp-grid,.fp-fields{grid-template-columns:1fr}.fp-settings{margin:1rem auto}.fp-tabs button{flex:1}}
+
+/* Connect FOPL page surfaces to the saved theme. */
+html.user-theme-active body {
+  --fopl-paper: var(--pref-bg-color) !important;
+  --fopl-page: var(--pref-bg-color) !important;
+  --fopl-text: var(--pref-text-color) !important;
+  --fopl-muted: var(--text-muted) !important;
+  --fopl-line: var(--ui-border) !important;
+  --fopl-link: var(--pref-accent-color) !important;
+}
+
+html.user-theme-active body .fopl-workspace,
+html.user-theme-active body .fopl-home {
+  background: var(--pref-bg-color) !important;
+  color: var(--pref-text-color) !important;
+}
+
+html.user-theme-active body .fopl-resource-grid article {
+  background: var(--panel) !important;
+  border-color: var(--ui-border) !important;
+}
