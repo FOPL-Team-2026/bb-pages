@@ -13,6 +13,7 @@
   {% if page.fopl_section %}
   <link rel="stylesheet" href="{{ '/assets/css/fopl-pages.css' | relative_url }}">
   {% endif %}
+  <link rel="stylesheet" href="{{ "/assets/css/fopl-preferences.css" | relative_url }}">
 </head>
 <body{% if page.fopl_home or page.fopl_section %} class="fopl-student"{% endif %}>
   <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https:'+location.href.slice(5));</script>
@@ -21,5 +22,7 @@
   {% include fopl-nav.html %}
   {{ content }}
   {% include fopl-footer.html %}
+  <script src="{{ "/assets/js/fopl-preferences-engine.js" | relative_url }}"></script>
+  <script src="{{ "/assets/js/fopl-preferences.js" | relative_url }}"></script>
 </body>
 </html>
