@@ -14,6 +14,7 @@ fopl_home: true
     <nav aria-label="On this page">
       <a href="#main-content">Home</a>
       <a href="#library">Library &amp; bookstore</a>
+      <a href="#upcoming-events">Upcoming events</a>
       <a href="#about">Our mission</a>
       <a href="#feedback">Community feedback</a>
       <a href="#project-plan">Project phases</a>
@@ -73,6 +74,33 @@ fopl_home: true
       </div>
     </section>
 
+    <!-- Explorer markup generated with OpenAI Codex assistance. -->
+    <section id="upcoming-events" aria-labelledby="upcoming-events-title">
+      <h2 id="upcoming-events-title">Upcoming Events Explorer</h2>
+      <form class="fopl-actions fopl-event-search">
+        <label for="event-query">Search event titles
+          <input id="event-query" type="search" name="query" maxlength="100" placeholder="e.g. book sale">
+        </label>
+        <label for="event-limit">Maximum events
+          <select id="event-limit" name="limit">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <label class="fopl-event-window">
+          <input type="checkbox" name="next_seven_days" value="true">
+          Next 7 Days
+        </label>
+        <button class="fopl-button" type="submit">Find Events</button>
+      </form>
+      <p id="event-search-status" role="status"></p>
+      <div id="event-search-results" class="fopl-resource-grid"></div>
+      <p><a href="{{ '/calendar' | relative_url }}">View the full calendar →</a></p>
+    </section>
+
     <section id="about">
       <h2>Our mission</h2>
       <p>We are rebuilding the Friends of the Poway Library website to help visitors find books, events, volunteer opportunities, and interactive games. This is our AP CSP capstone project.</p>
@@ -96,3 +124,5 @@ fopl_home: true
     </section>
   </main>
 </div>
+
+<script defer src="{{ '/assets/js/fopl-upcoming-events.js' | relative_url }}"></script>
