@@ -1,19 +1,6 @@
-// FOPL colors with a quiet OCS-style document layout.
 $fopl-green: #24583b;
 $fopl-breakpoint: 760px;
-body.fopl-student {
-  --fopl-paper: #fff;
-  --fopl-page: #f6f7f5;
-  --fopl-text: #26352c;
-  --fopl-muted: #526257;
-  --fopl-line: #d7dfd8;
-  --fopl-link: #24583b;
-  &.fopl-dark {
-    --fopl-paper: #1c2721;
-    --fopl-page: #141d18;
-    --fopl-text: #e6eee8;
-    --fopl-muted: #b2c3b7;
-    --fopl-line: #42554a;
-    --fopl-link: #acd5b6;
-  }
-}
+$fopl-content-width: 1280px;
+@mixin fl-container { width: calc(100% - 6rem); max-width: $fopl-content-width; margin-inline: auto; @media (max-width: $fopl-breakpoint) { width: calc(100% - 2.5rem); } }
+body.fopl-site { --fopl-paper: #ffffff; --fopl-page: #ffffff; --fopl-text: #172b22; --fopl-muted: #54665b; --fopl-line: #e1e8e3; --fopl-link: #176549; --fl-tint: #eef6f1; --fl-on-accent: #ffffff; --fl-display: var(--pref-font-family, system-ui, sans-serif); --fl-body: var(--pref-font-family, system-ui, sans-serif); --fl-radius: var(--fp-radius, .8rem); &.fopl-dark { --fopl-paper: #16241e; --fopl-page: #16241e; --fopl-text: #edf1e9; --fopl-muted: #b7c5ba; --fopl-line: #3c5144; --fopl-link: #b6dbbb; --fl-tint: #203329; --fl-on-accent: #16241e; } }
+html.user-theme-active body.fopl-site { --fl-tint: var(--panel); --fl-on-accent: var(--fp-on-accent); --fl-display: var(--pref-font-family); }
