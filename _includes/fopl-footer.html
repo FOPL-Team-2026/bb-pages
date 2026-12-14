@@ -1,12 +1,22 @@
-<div class="fopl-deco-scene" aria-hidden="true">
-  <img class="deco-palm" src="{{ '/FOTPL/Images/PalmTree.png' | relative_url }}" alt="">
-  <img class="deco-palm" src="{{ '/FOTPL/Images/PalmTree.png' | relative_url }}" alt="" style="height:115px;animation-delay:0.8s;margin-bottom:9px;">
-  <img class="deco-book-mascot" src="{{ '/FOTPL/Images/bookclipart.png' | relative_url }}" alt="">
-  <img class="deco-palm deco-palm--right" src="{{ '/FOTPL/Images/PalmTree.png' | relative_url }}" alt="" style="height:115px;animation-delay:1.2s;margin-bottom:9px;">
-  <img class="deco-palm deco-palm--right" src="{{ '/FOTPL/Images/PalmTree.png' | relative_url }}" alt="">
-</div>
 
-<div class="fopl-footer">
-  &copy; 2025 Friends of the Poway Library &mdash;
-  <a href="https://powayfriends.org">powayfriends.org</a>
-</div>
+<footer class="fopl-footer fl-footer-compact">
+  <div class="fl-container fl-footer-row">
+    <div>
+      <a class="fl-compact-wordmark" href="{{ "/home" | relative_url }}">Friends of the Poway Library</a>
+      <p>A nonprofit supporting our library and community.</p>
+    </div>
+    <div>
+      <a href="{{ "/contact" | relative_url }}">13137 Poway Road, Poway, CA 92064</a>
+      <p><a href="tel:8585132862">858-513-2862</a> · Call for bookstore hours.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="{{ "/contact" | relative_url }}">Contact</a>
+      <a href="{{ "/preferences" | relative_url }}">Preferences</a>
+      <a href="{{ "/puzzles" | relative_url }}">Puzzles &amp; games</a>
+    </nav>
+  </div>
+  <div class="fl-container fl-footer-bottom">
+    <span>&copy; {{ "now" | date: "%Y" }} Friends of the Poway Library</span>
+    <a href="https://powayfriends.org">powayfriends.org</a>
+  </div>
+</footer>
