@@ -28,7 +28,6 @@ fopl_home: true
   <section class="fl-section fl-container" aria-labelledby="fl-explore-title">
     <div class="fl-section-heading">
       <h2 id="fl-explore-title">What brings you here?</h2>
-      <p>A good place to start.</p>
     </div>
 
     <div class="fl-explore-grid">
@@ -69,7 +68,4 @@ fopl_home: true
       </a>
     </div>
   </section>
-<div class="fl-container fl-events-wrap">
-<a class="fl-text-link" href="{{ "/calendar" | relative_url }}">Explore upcoming events →</a>
-</div>
 </main>
