@@ -28,7 +28,6 @@ fopl_home: true
   <section class="fl-section fl-container" aria-labelledby="fl-explore-title">
     <div class="fl-section-heading">
       <h2 id="fl-explore-title">What brings you here?</h2>
-      <p>A good place to start.</p>
     </div>
 
     <div class="fl-explore-grid">
@@ -69,38 +68,4 @@ fopl_home: true
       </a>
     </div>
   </section>
-<div class="fl-container fl-events-wrap">
-<a class="fl-text-link" href="{{ "/calendar" | relative_url }}">Explore upcoming events →</a>
-</div>
-
-<details class="fl-events">
-<summary>Explore upcoming events</summary>
-<section id="upcoming-events" aria-labelledby="upcoming-events-title">
-      <h2 id="upcoming-events-title">Upcoming Events Explorer</h2>
-      <form class="fopl-actions fopl-event-search">
-        <label for="event-query">Search event titles
-          <input id="event-query" type="search" name="query" maxlength="100" placeholder="e.g. book sale">
-        </label>
-        <label for="event-limit">Maximum events
-          <select id="event-limit" name="limit">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="5" selected>5</option>
-            <option value="10">10</option>
-            <option value="20">20</option>
-          </select>
-        </label>
-        <label class="fopl-event-window">
-          <input type="checkbox" name="next_seven_days" value="true">
-          Next 7 Days
-        </label>
-        <button class="fopl-button" type="submit">Find Events</button>
-      </form>
-      <p id="event-search-status" role="status"></p>
-      <div id="event-search-results" class="fopl-resource-grid"></div>
-      <p><a href="{{ '/calendar' | relative_url }}">View the full calendar →</a></p>
-    </section>
-</details>
 </main>
-
-<script defer src="{{ '/assets/js/fopl-upcoming-events.js' | relative_url }}"></script>
