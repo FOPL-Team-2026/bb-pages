@@ -11,12 +11,15 @@ window.FOPL_BACKEND = (location.hostname === 'localhost' || location.hostname ==
 // ── Dark mode toggle (persisted via localStorage) ──
 (function() {
   // Apply saved preference immediately (before DOMContentLoaded)
-  if (localStorage.getItem('fopl_dark') === '1') {
-    document.body.classList.add('fopl-dark');
-  }
+  try {
+    if (localStorage.getItem('fopl_dark') === '1') document.body.classList.add('fopl-dark');
+  } catch (_) {}
   window.foplToggleDark = function() {
     var isDark = document.body.classList.toggle('fopl-dark');
-    localStorage.setItem('fopl_dark', isDark ? '1' : '0');
+    try { localStorage.setItem('fopl_dark', isDark ? '1' : '0'); } catch (_) {}
+    document.dispatchEvent(new CustomEvent('fopl:mode-changed', {
+      detail: { dark: isDark }
+    }));
   };
 })();
 

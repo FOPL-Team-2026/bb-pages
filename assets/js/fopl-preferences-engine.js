@@ -207,7 +207,7 @@
 
     // Apply language translation if set
     const lang = prefs?.language || '';
-    applyLanguage(lang);
+    if (root.getAttribute("data-translate-lang") !== lang) applyLanguage(lang);
   }
 
   function injectThemeOverrideCSS(opts) {
@@ -374,26 +374,7 @@
         color: ${text} !important;
       }
 
-      /* All headings and paragraphs */
-      html.user-theme-active h1,
-      html.user-theme-active h2,
-      html.user-theme-active h3,
-      html.user-theme-active h4,
-      html.user-theme-active h5,
-      html.user-theme-active h6,
-      html.user-theme-active p,
-      html.user-theme-active li,
-      html.user-theme-active span,
-      html.user-theme-active div {
-        color: ${text} !important;
-      }
-
-      /* Except for buttons and special elements */
-      html.user-theme-active button,
-      html.user-theme-active .btn,
-      html.user-theme-active a.btn {
-        color: inherit !important;
-      }
+      /* Components retain their own text contrast. */
     `;
   }
 

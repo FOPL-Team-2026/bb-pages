@@ -1,0 +1,27 @@
+// Readable labels on filled cards and buttons.
+html.user-theme-active body.fopl-site {
+  [data-fopl-contrast-surface],
+  [data-fopl-contrast-surface]:hover,
+  [data-fopl-contrast-surface]:visited {
+    color: var(--fopl-surface-on) !important;
+  }
+
+  [data-fopl-contrast-surface] :not(input):not(select):not(textarea):not(img) {
+    color: inherit !important;
+  }
+
+  ::selection {
+    color: var(--fp-on-selection, #fff) !important;
+  }
+
+  .fopl-nav a.fl-nav-join,
+  .fl-button--primary {
+    color: var(--fp-on-accent, #fff) !important;
+  }
+}
+
+html.fopl-theme-changing body *,
+html.fopl-theme-changing body *::before,
+html.fopl-theme-changing body *::after {
+  transition: none !important;
+}

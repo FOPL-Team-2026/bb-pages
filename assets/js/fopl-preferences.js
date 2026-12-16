@@ -13,7 +13,11 @@
   let user=null, accountKnown=false, current=null, saved=null;
   const key = () => 'foplPreferences:'+(user ? user.id : 'guest');
   const cacheRead=()=>{try{return JSON.parse(localStorage.getItem(key())||'null');}catch(_){return null;}};
-  const cacheWrite=p=>{try{if(p)localStorage.setItem(key(),JSON.stringify(p));else localStorage.removeItem(key());}catch(_){/* Account save may still succeed when storage is disabled. */}};
+  const cacheWrite=p=>{try{if(p)localStorage.setItem(key(),JSON.stringify(p));else localStorage.removeItem(key());return true;}catch(_){return false;}};
+  function hasAccountHint() {
+    try { return !!JSON.parse(localStorage.getItem("fopl_user") || "null"); }
+    catch (_) { return false; }
+  }
   async function request(path, options={}) {
     const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),10000);
     try { return await fetch(api+path,{credentials:'include',...options,signal:controller.signal}); }
@@ -57,20 +61,70 @@
         try {const r=await request('/preferences');if(!r.ok)throw new Error('Preferences API returned '+r.status);saved=normalize((await r.json()).preferences);cacheWrite(saved);message='Signed in as '+user.name+'. Save to sync preferences across devices.';}
         catch(error){saved=normalize(cacheRead());message='Signed in, but preferences could not load. Showing cached settings if available. Check the Flask preferences setup.';}
       }
-    } catch(error){saved=null;accountKnown=false;message='Could not check your account. Check the backend connection before saving.';}
+    } catch(error){
+      user=null;accountKnown=false;
+      saved=hasAccountHint()?null:normalize(cacheRead());
+      message=hasAccountHint()
+        ?"Account unavailable. Reconnect to sync."
+        :"Guest mode: appearance saves in this browser.";
+    }
     apply(saved);return {user,message,preferences:saved};
   }
   async function save(p) {
-    if(!accountKnown)throw new Error('Account connection unavailable. Reload after starting the backend.');
+    if(!accountKnown && hasAccountHint()) {
+      throw new Error("Reconnect your account or sign out before saving guest settings.");
+    }
     const clean=normalize(p);
-    if(!clean)throw new Error('Invalid preferences');
-    if(user){const res=await request('/preferences',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});if(!res.ok)throw new Error(res.status===401?'Your session expired. Sign in again.':'Account save failed ('+res.status+'). Your changes have not synced.');}
-    saved=clean;cacheWrite(saved);apply(saved);return user?'Saved to your account.':'Saved on this browser only.';
+    if(!clean) throw new Error("Invalid preferences");
+    if(clean.bg !== (current?.bg || defaults.bg)) {
+      try {
+        localStorage.setItem("fopl_dark",
+          contrast(clean.bg,"#000000") < contrast(clean.bg,"#ffffff") ? "1" : "0");
+      } catch (_) {}
+    }
+    saved=clean;
+    const cached=cacheWrite(saved);
+    apply(saved);
+    if(user) {
+      try {
+        const res=await request("/preferences",{
+          method:"PUT",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(clean)
+        });
+        if(!res.ok) throw new Error(String(res.status));
+      } catch(error) {
+        throw new Error(
+          (cached?"Saved on this browser.":"Applied for this visit.")+
+          " Account sync failed ("+error.message+")."
+        );
+      }
+    }
+    return user?"Saved to your account."
+      :cached?"Saved on this browser only."
+      :"Applied for this visit. Browser storage is unavailable.";
   }
   async function reset() {
-    if(!accountKnown)throw new Error('Account connection unavailable. Try again after reconnecting.');
-    if(user){const res=await request('/preferences',{method:'DELETE'});if(!res.ok)throw new Error('Could not reset your account preferences ('+res.status+').');}
-    saved=null;cacheWrite(null);apply(null);return user?'Account preferences reset.':'Browser preferences reset.';
+    if(!accountKnown && hasAccountHint()) {
+      throw new Error("Reconnect your account or sign out before resetting guest settings.");
+    }
+    saved=null;
+    const cleared=cacheWrite(null);
+    apply(null);
+    if(user) {
+      try {
+        const res=await request("/preferences",{method:"DELETE"});
+        if(!res.ok) throw new Error(String(res.status));
+      } catch(error) {
+        throw new Error(
+          (cleared?"Reset on this browser.":"Reset for this visit.")+
+          " Account reset failed ("+error.message+")."
+        );
+      }
+    }
+    return user?"Account preferences reset."
+      :cleared?"Browser preferences reset."
+      :"Reset for this visit. Browser storage is unavailable.";
   }
   window.FOPLPreferences={defaults,presets,normalize,contrast,apply,save,reset,get current(){return current;},get saved(){return saved;}};
   const ready=new Promise(resolve=>{const start=()=>load().then(resolve);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();});
