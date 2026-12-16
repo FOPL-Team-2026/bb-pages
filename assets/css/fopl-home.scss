@@ -4,3 +4,30 @@
 @import "fopl/shell";
 @import "fopl/home";
 @import "fopl/theme-contrast";
+
+// FOPL keyboard skip link
+html body.fopl-site a.fopl-skip {
+  position: fixed !important;
+  top: 1rem !important;
+  left: 1rem !important;
+  z-index: 10000;
+  width: auto;
+  height: auto;
+  padding: .75rem 1rem;
+  background: #fff !important;
+  color: #172b22 !important;
+  border: 2px solid currentColor;
+  border-radius: .5rem;
+  transform: translateY(-200%) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: none !important;
+
+  &:focus-visible {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+    outline: 3px solid #176549;
+    outline-offset: 3px;
+  }
+}

@@ -1,4 +1,44 @@
 
+<style>
+/* FOPL shared skip-link fix */
+html body a.fopl-skip:not(:focus-visible) {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html body a.fopl-skip:focus-visible {
+  position: fixed !important;
+  top: 1rem !important;
+  left: 1rem !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: .75rem 1rem !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  background: #fff !important;
+  color: #172b22 !important;
+  outline: 3px solid #176549 !important;
+  z-index: 2147483647 !important;
+  transition: none !important;
+}
+</style>
+
 <a class="fopl-skip" href="#main-content">Skip to content</a>
 <header class="fl-site-header">
   <nav class="fopl-nav" aria-label="Main navigation">
@@ -63,3 +103,49 @@
     </div>
   </nav>
 </header>
+
+<!-- FOPL skip link keyboard visibility -->
+<style>
+html body a.fopl-skip[href]:not(.fopl-keyboard-focus) {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+<script>
+(function () {
+  function setKeyboardVisibility(enabled) {
+    document.querySelectorAll("a.fopl-skip").forEach(function (link) {
+      link.classList.toggle("fopl-keyboard-focus", enabled);
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Tab" &&
+        !event.ctrlKey && !event.metaKey && !event.altKey) {
+      setKeyboardVisibility(true);
+    }
+  }, true);
+
+  document.addEventListener("pointerdown", function () {
+    setKeyboardVisibility(false);
+  }, true);
+
+  window.addEventListener("blur", function () {
+    setKeyboardVisibility(false);
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) setKeyboardVisibility(false);
+  });
+
+  setKeyboardVisibility(false);
+})();
+</script>
