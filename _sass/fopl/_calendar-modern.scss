@@ -1,0 +1,333 @@
+body.fopl-site .fopl-section--calendar {
+  .events-page {
+    max-width: 1180px;
+    margin: auto;
+  }
+
+  .events-heading,
+  .events-results-heading,
+  .events-editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .events-heading {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--fopl-line);
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin: .6rem 0 1rem;
+      letter-spacing: -.035em;
+    }
+
+    p {
+      color: var(--fopl-muted);
+    }
+  }
+
+  .events-eyebrow {
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+  }
+
+  .events-notice {
+    color: var(--fopl-muted);
+    font-size: .85rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .events-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .events-filters {
+    padding: 1.3rem;
+    background: var(--fl-tint, var(--fopl-paper));
+    border: 1px solid var(--fopl-line);
+    border-radius: 1rem;
+  }
+
+  .events-filters h2,
+  .events-results h2 {
+    margin: 0;
+    border: 0;
+    font-size: 1.2rem;
+  }
+
+  .events-results {
+    min-width: 0;
+  }
+
+  #event-status {
+    margin: .8rem 0 1.3rem;
+    color: var(--fopl-muted);
+  }
+
+  .events-page,
+  .events-editor {
+    label {
+      display: block;
+      margin: 1.1rem 0 .4rem;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: .7rem;
+      border: 1px solid var(--fopl-line);
+      border-radius: .6rem;
+      background: var(--fopl-paper);
+      color: var(--fopl-text);
+      font: inherit;
+    }
+
+    button {
+      min-height: 44px;
+      padding: .65rem 1rem;
+      border: 1px solid var(--fopl-link);
+      border-radius: var(--fl-radius, .65rem);
+      background: var(--fopl-link);
+      color: var(--fl-on-accent, #fff);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+
+      &.events-secondary {
+        background: var(--fopl-paper);
+        color: var(--fopl-text);
+        border-color: var(--fopl-line);
+      }
+
+      &:disabled {
+        opacity: .6;
+        cursor: wait;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--fopl-link);
+      outline-offset: 3px;
+    }
+  }
+
+  .events-filter-actions {
+    display: grid;
+    gap: .6rem;
+    margin-top: 1.3rem;
+  }
+
+  .events-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .events-card {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 1.3rem;
+    padding: 1.5rem;
+    background: var(--fopl-paper);
+    border: 1px solid var(--fopl-line);
+    border-radius: 1rem;
+
+    h3 {
+      margin: 0 0 .6rem;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: var(--fopl-link);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .events-date-badge {
+    align-self: start;
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    padding: .8rem .4rem;
+    background: var(--fl-tint, var(--fopl-paper));
+    border: 1px solid var(--fopl-line);
+    border-radius: .75rem;
+    color: var(--fopl-link);
+
+    span {
+      font-size: .8rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    strong {
+      font-size: 2rem;
+      line-height: 1;
+    }
+  }
+
+  .events-when {
+    display: block;
+    font-size: .95rem;
+    font-weight: 650;
+    line-height: 1.6;
+  }
+
+  .events-location {
+    margin: .4rem 0;
+    font-size: .9rem;
+    color: var(--fopl-muted);
+  }
+
+  .events-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    margin: .9rem 0;
+  }
+
+  .events-tags,
+  .events-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+
+  .events-tags span {
+    padding: .3rem .65rem;
+    border: 1px solid var(--fopl-line);
+    border-radius: 999px;
+    font-size: .8rem;
+    color: var(--fopl-muted);
+  }
+
+  .events-editor {
+    width: 620px;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    box-sizing: border-box;
+    padding: 1.8rem;
+    border: 1px solid var(--fopl-line);
+    border-radius: 1rem;
+    background: var(--fopl-paper);
+    color: var(--fopl-text);
+
+    &::backdrop {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      margin: 0;
+      border: 0;
+      font-size: 1.5rem;
+    }
+
+    p {
+      color: var(--fopl-muted);
+      font-size: .9rem;
+    }
+
+    label.events-checkbox {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+
+      input {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+    }
+  }
+
+  .events-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+
+  .events-editor-actions {
+    display: flex;
+    justify-content: end;
+    gap: .6rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 850px) {
+    .events-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .events-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .events-card {
+      grid-template-columns: 52px minmax(0, 1fr);
+      padding: 1rem;
+      gap: .8rem;
+    }
+
+    .events-date-badge strong {
+      font-size: 1.6rem;
+    }
+
+    .events-form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .events-editor {
+      padding: 1rem;
+    }
+  }
+}
+
+// Event result pagination.
+body.fopl-site .fopl-section--calendar {
+  .events-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--fopl-line);
+
+    &[hidden] {
+      display: none;
+    }
+
+    button {
+      min-width: 44px;
+    }
+
+    button[aria-current="page"] {
+      background: var(--fopl-link);
+      color: var(--fl-on-accent, #fff);
+      border-color: var(--fopl-link);
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+  }
+
+  .events-results-heading {
+    scroll-margin-top: 7rem;
+  }
+}
